@@ -1,0 +1,27 @@
+# Конфигурация окружения (содержит секреты)
+.env
+
+# Логи
+*.log
+
+# Обработанные данные
+data/processed_transactions.csv
+data/extracted.csv
+data/transformed.csv
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+
+# Файлы claude
+todo.md
+CLAUDE.md
+

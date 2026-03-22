@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  extract:
+    build:
+      context: .
+      dockerfile: Dockerfile.extract
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+
+  transform:
+    build:
+      context: .
+      dockerfile: Dockerfile.transform
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      extract:
+        condition: service_completed_successfully
+
+  load:
+    build:
+      context: .
+      dockerfile: Dockerfile.load
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      transform:
+        condition: service_completed_successfully
+
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./pipeline.log:/app/pipeline.log
+      - ./errors.log:/app/errors.log
